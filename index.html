@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Albal — Shawarma, falafel, grills | Kuwait</title>
+<meta name="description" content="Albal: Lebanese and saj shawarma, falafel, charcoal grills and mezze in Kuwait. See the full menu and build your order.">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Albal — Shawarma, falafel, grills | Kuwait">
+<meta property="og:image" content="assets/logo-512.png">
+<link rel="preload" href="fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#lineup" data-t="heroCta">See the line-up</a>
+
+<header class="hud" role="banner">
+  <a class="mark" href="#top" aria-label="Albal home">
+    <span class="mark-disc"><img src="assets/logo.svg" width="48" height="48" alt=""></span>
+    <span class="mark-en">Albal</span>
+  </a>
+  <nav class="chapters" aria-label="Chapters">
+    <ol id="navlist"></ol>
+  </nav>
+  <div class="hud-actions">
+    <a class="call" href="tel:+96551033436" aria-label="Call Albal to order: +965 5103 3436"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="call-num mono" dir="ltr">5103 3436</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span data-t="lang">ع</span></button>
+    <button class="btn btn-ember tray-open" id="trayOpen" type="button" aria-controls="tray" aria-expanded="false">
+      <span data-t="order">Order</span>
+      <span class="tray-count" id="trayCount" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 01 + 02: one continuous film -->
+  <section class="ch ch-film" id="film">
+    <span class="film-mark" id="spit-ch" aria-hidden="true"></span>
+    <span class="film-mark film-mark-2" id="burst" aria-hidden="true"></span>
+    <div class="film-stage">
+    <canvas class="seq" id="filmSeq" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 class="display hero-title">
+        <span class="hero-a" data-t="heroA">The</span>
+        <span class="hero-b"><span class="slash">//</span> <span data-t="heroB">Spit</span></span>
+      </h1>
+      <p class="lede" data-t="heroLede"></p>
+      <div class="hero-row">
+        <a class="btn btn-ember" href="#lineup" data-t="heroCta">See the line-up</a>
+        <a class="btn btn-ghost" href="tel:+96551033436"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-t="call">Call to order</span></a>
+        <span class="hint mono" data-t="scroll">Scroll to slow it down</span>
+      </div>
+    </div>
+    <dl class="readout mono" id="readout" aria-label="Shawarma prices">
+      <div><dt data-t-ar="شاورما دجاج لبناني">Chicken, Lebanese</dt><dd>0.650</dd></div>
+      <div><dt data-t-ar="شاورما لحم صاج">Meat, saj</dt><dd>1.000</dd></div>
+      <div><dt data-t-ar="دجاج حار صاج">Spicy chicken, saj</dt><dd>1.000</dd></div>
+    </dl>
+    <div class="burst-copy">
+      <h2 class="display chap"><span class="num">// 02.</span> <span data-t="burstTitle">The burst</span></h2>
+      <p class="lede" data-t="burstLede"></p>
+      <dl class="stats" id="burstStats"></dl>
+    </div>
+    </div>
+  </section>
+
+  <section class="ch ch-offers solid" id="offers" data-ch="2">
+    <div class="wrap">
+      <h2 class="display chap"><span class="num">// 03.</span> <span data-t="offersTitle">Offers</span></h2>
+      <div class="offers" id="offerList"></div>
+    </div>
+  </section>
+
+  <section class="ch ch-lineup solid" id="lineup" data-ch="3">
+    <div class="wrap">
+      <h2 class="display chap"><span class="num">// 04.</span> <span data-t="lineupTitle">The line-up</span></h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="menu-grid" id="menuGrid" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="ch ch-build solid" id="build" data-ch="4">
+    <div class="wrap build">
+      <div class="build-copy">
+        <h2 class="display chap"><span class="num">// 05.</span> <span data-t="buildTitle">Build yours</span></h2>
+        <p class="lede" data-t="buildLede"></p>
+        <form class="build-form" id="buildForm">
+          <fieldset><legend data-t="protein">Protein</legend>
+            <label><input type="radio" name="protein" value="chicken" checked><span data-t="chicken">Chicken</span></label>
+            <label><input type="radio" name="protein" value="meat"><span data-t="meat">Meat</span></label>
+          </fieldset>
+          <fieldset><legend data-t="bread">Bread</legend>
+            <label><input type="radio" name="bread" value="lebanese" checked><span data-t="lebanese">Lebanese</span></label>
+            <label><input type="radio" name="bread" value="saj"><span data-t="saj">Saj</span></label>
+            <label><input type="radio" name="bread" value="french"><span data-t="french">French bread</span></label>
+          </fieldset>
+          <fieldset><legend data-t="heat">Heat</legend>
+            <label><input type="radio" name="heat" value="regular" checked><span data-t="regular">Regular</span></label>
+            <label><input type="radio" name="heat" value="spicy"><span data-t="spicy">Spicy</span></label>
+          </fieldset>
+        </form>
+      </div>
+      <div class="build-stage" aria-live="polite">
+        <figure class="wrap-shot">
+          <img id="wrapImg" src="footage/burst/001.webp" width="576" height="1024" loading="lazy" alt="">
+          <span class="wrap-hot" id="wrapHot" hidden></span>
+        </figure>
+        <div class="build-ticket">
+          <p class="build-name" id="buildName"></p>
+          <p class="build-price mono" id="buildPrice"></p>
+          <p class="build-msg" id="buildMsg" hidden></p>
+          <button class="btn btn-ember" type="button" id="buildAdd" data-t="addBuild">Add to tray</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-roast solid" id="roast" data-ch="5">
+    <div class="wrap">
+      <div class="roast-head">
+        <div>
+          <h2 class="display chap"><span class="num">// 06.</span> <span data-t="roastTitle">The roast</span></h2>
+          <p class="lede" data-t="roastLede"></p>
+        </div>
+        <video class="roast-video" src="footage/roast.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      </div>
+      <figure class="platter">
+        <img src="assets/platter.jpg" width="1320" height="1270" loading="lazy" alt="Albal family grill platter: kebab skewers, chicken tikka, charcoal chicken, grilled tomato and onion on bread, with hummus, mutabbal, fries and Kinza cans">
+        <figcaption class="platter-tag">
+          <span class="platter-name" data-t="familyName">Albal family grill platter</span>
+          <span class="platter-price mono"><s>13.500</s> <b>11.475</b> <span data-t="kd">KD</span></span>
+          <span class="platter-note" data-t="familyNote"></span>
+          <button class="btn btn-ember" type="button" data-add="gr-family"><span data-t="add">Add</span></button>
+        </figcaption>
+      </figure>
+      <div class="brotein">
+        <img src="assets/full-brotein.png" width="820" height="816" loading="lazy" alt="Full Brotein illustration: a smiling man pointing at a big wrapped chicken shawarma">
+        <div class="brotein-copy">
+          <h3 class="display" data-t="broteinTitle">Full Brotein</h3>
+          <p class="lede" data-t="broteinLede"></p>
+          <dl class="stats stats-4" id="broteinStats"></dl>
+          <p class="mono dim" data-t="broteinPrice">Price at the counter</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-layers solid" id="layers" data-ch="6">
+    <div class="wrap">
+      <h2 class="display chap"><span class="num">// 07.</span> <span data-t="layersTitle">The mezze</span></h2>
+      <p class="lede" data-t="layersLede"></p>
+      <ul class="plates" id="plates"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot solid">
+  <video class="foot-video" src="footage/embers.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+  <img class="foot-logo" src="assets/logo.svg" width="200" height="200" alt="Albal logo">
+  <p class="foot-mark display"><span data-t="footA">Albal</span><span class="slash"> //</span></p>
+  <p data-t="footLine"></p>
+  <a class="btn btn-ember foot-call" href="tel:+96551033436"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-t="call">Call to order</span> <span class="mono" dir="ltr">+965 5103 3436</span></a>
+</footer>
+
+<div class="rail" aria-hidden="true"><div class="rail-fill" id="railFill"></div><ol class="rail-ticks" id="railTicks"></ol></div>
+
+<aside class="tray" id="tray" aria-labelledby="trayTitle" hidden>
+  <div class="tray-head">
+    <h2 class="display" id="trayTitle" data-t="tray">Tray</h2>
+    <button class="icon-btn" type="button" id="trayClose" aria-label="Close tray">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <ul class="tray-list" id="trayList"></ul>
+  <p class="tray-empty" id="trayEmpty" data-t="trayEmpty"></p>
+  <div class="tray-foot">
+    <p class="tray-total"><span data-t="total">Total</span> <b class="mono" id="trayTotal">0.000</b></p>
+    <a class="btn btn-ember tray-send" href="tel:+96551033436" id="trayCall"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-t="call">Call to order</span> <span class="mono" dir="ltr">+965 5103 3436</span></a>
+    <p class="tray-hint" data-t="callHint"></p>
+    <button class="btn btn-line" type="button" id="traySend"></button>
+    <button class="btn-text" type="button" id="trayClear" data-t="clear">Clear</button>
+    <p class="tray-note" id="trayNote" role="status"></p>
+  </div>
+</aside>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/app.js?v=12"></script>
+</body>
+</html>
